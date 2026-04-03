@@ -1,0 +1,1166 @@
+:root {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: #10304f;
+  background:
+    radial-gradient(circle at top, rgba(154, 233, 255, 0.35), transparent 28%),
+    linear-gradient(180deg, #042544 0%, #0b4f7a 36%, #157fa3 68%, #0f6b78 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  border: 0;
+}
+
+.page {
+  position: relative;
+  min-height: 100vh;
+  padding: 28px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.ocean-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ocean-scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 18%, rgba(175, 242, 255, 0.18), transparent 16%),
+    radial-gradient(circle at 82% 30%, rgba(255, 255, 255, 0.08), transparent 18%),
+    linear-gradient(180deg, transparent 0%, rgba(4, 22, 43, 0.15) 55%, rgba(1, 18, 33, 0.42) 100%);
+}
+
+.sun-rays {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sun-ray {
+  position: absolute;
+  top: -8%;
+  height: 82%;
+  background: linear-gradient(180deg, rgba(193, 245, 255, 0.26) 0%, rgba(193, 245, 255, 0.08) 40%, transparent 100%);
+  filter: blur(6px);
+  transform-origin: top center;
+  animation: sun-ray-flow 8s ease-in-out infinite;
+}
+
+.sun-ray-1 {
+  left: 8%;
+  width: 16%;
+  transform: rotate(10deg);
+}
+
+.sun-ray-2 {
+  left: 28%;
+  width: 20%;
+  transform: rotate(-8deg);
+  animation-delay: 1.2s;
+}
+
+.sun-ray-3 {
+  right: 24%;
+  width: 18%;
+  transform: rotate(12deg);
+  animation-delay: 2.2s;
+}
+
+.sun-ray-4 {
+  right: 6%;
+  width: 15%;
+  transform: rotate(-10deg);
+  animation-delay: 0.7s;
+}
+
+.ocean-scene::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 150px;
+  background:
+    radial-gradient(circle at 20% 40%, rgba(255, 215, 145, 0.45), transparent 20%),
+    radial-gradient(circle at 72% 50%, rgba(255, 215, 145, 0.35), transparent 18%),
+    linear-gradient(180deg, rgba(209, 175, 112, 0.9) 0%, rgba(165, 128, 73, 0.96) 100%);
+}
+
+.card {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 760px);
+  padding: 32px;
+  border-radius: 30px;
+  background:
+    linear-gradient(180deg, rgba(9, 58, 92, 0.8) 0%, rgba(8, 74, 102, 0.76) 100%);
+  border: 1px solid rgba(150, 225, 255, 0.22);
+  box-shadow: 0 24px 70px rgba(2, 12, 28, 0.42);
+  backdrop-filter: blur(18px);
+}
+
+.hero {
+  margin-bottom: 24px;
+}
+
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7be7ff;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.3rem, 5vw, 3.4rem);
+  line-height: 1;
+  color: #ecfdff;
+}
+
+.description {
+  max-width: 56ch;
+  margin: 14px 0 0;
+  line-height: 1.6;
+  color: #c1e5f2;
+}
+
+.sound-toggle {
+  flex-shrink: 0;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(123, 231, 255, 0.16);
+  color: #ecfdff;
+  border: 1px solid rgba(153, 229, 255, 0.28);
+  box-shadow: 0 0 18px rgba(72, 202, 228, 0.14);
+  cursor: pointer;
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.preset-button,
+.reset-button {
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(225, 248, 255, 0.12);
+  color: #ecfdff;
+  cursor: pointer;
+  border: 1px solid rgba(153, 229, 255, 0.22);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.preset-button:hover,
+.reset-button:hover,
+.generate-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(20, 33, 61, 0.12);
+}
+
+.range-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.field span {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #c3eefd;
+}
+
+.field input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(148, 226, 255, 0.24);
+  background: rgba(220, 246, 255, 0.12);
+  color: #f2fdff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.field input::placeholder {
+  color: rgba(227, 248, 255, 0.58);
+}
+
+.number-panel {
+  position: relative;
+  min-height: 220px;
+  margin-bottom: 14px;
+  padding: 28px;
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at top right, rgba(117, 232, 255, 0.18), transparent 32%),
+    linear-gradient(180deg, rgba(214, 247, 255, 0.16) 0%, rgba(130, 231, 255, 0.09) 100%);
+  border: 1px solid rgba(145, 223, 255, 0.2);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.number-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+.wave-burst {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.wave-ripple {
+  position: absolute;
+  left: 50%;
+  bottom: 18%;
+  width: 120%;
+  height: 60px;
+  margin-left: -60%;
+  border-radius: 50%;
+  border: 2px solid rgba(148, 235, 255, 0.28);
+  background: radial-gradient(ellipse at center, rgba(110, 223, 255, 0.12) 0%, rgba(110, 223, 255, 0.04) 44%, transparent 70%);
+  opacity: 0;
+  transform: scale(0.2);
+  animation: wave-ripple-spread 1.35s ease-out forwards;
+}
+
+.wave-ripple-2 {
+  animation-delay: 0.12s;
+}
+
+.wave-ripple-3 {
+  animation-delay: 0.24s;
+}
+
+.placeholder,
+.label,
+.number,
+.mood {
+  margin: 0;
+}
+
+.placeholder {
+  font-size: 1.1rem;
+  color: #d3eef7;
+}
+
+.label {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #99ddf6;
+}
+
+.number {
+  margin-top: 10px;
+  font-size: clamp(4rem, 14vw, 6rem);
+  line-height: 1;
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 0 0 24px rgba(123, 231, 255, 0.24);
+}
+
+.mood {
+  margin-top: 14px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.mood-cool {
+  color: #0d5f97;
+  background: rgba(120, 201, 255, 0.22);
+}
+
+.mood-balanced {
+  color: #0d725d;
+  background: rgba(102, 221, 170, 0.2);
+}
+
+.mood-warm {
+  color: #a85000;
+  background: rgba(255, 183, 77, 0.28);
+}
+
+.error-message {
+  margin: 0 0 14px;
+  color: #ffd6d1;
+  font-weight: 700;
+}
+
+.button-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.generate-button-wrap {
+  position: relative;
+  flex: 1;
+}
+
+.generate-button {
+  flex: 1;
+  width: 100%;
+  padding: 15px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #00a6d6 0%, #20d3b5 52%, #49df73 100%);
+  color: #ffffff;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.reset-button {
+  min-width: 110px;
+  background: rgba(224, 248, 255, 0.18);
+}
+
+.button-burst {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 100vh;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 3;
+}
+
+.button-bubble {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.92), rgba(146, 233, 255, 0.3));
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.36),
+    0 0 14px rgba(116, 225, 255, 0.32);
+  opacity: 0;
+  animation: button-bubble-rise 1.25s ease-out forwards;
+}
+
+.button-bubble-1 {
+  width: 12px;
+  height: 12px;
+  margin-left: -88px;
+  animation-delay: 0s;
+}
+
+.button-bubble-2 {
+  width: 16px;
+  height: 16px;
+  margin-left: -42px;
+  animation-delay: 0.08s;
+}
+
+.button-bubble-3 {
+  width: 10px;
+  height: 10px;
+  margin-left: -8px;
+  animation-delay: 0.03s;
+}
+
+.button-bubble-4 {
+  width: 14px;
+  height: 14px;
+  margin-left: 26px;
+  animation-delay: 0.12s;
+}
+
+.button-bubble-5 {
+  width: 18px;
+  height: 18px;
+  margin-left: 62px;
+  animation-delay: 0.05s;
+}
+
+.button-bubble-6 {
+  width: 11px;
+  height: 11px;
+  margin-left: 96px;
+  animation-delay: 0.15s;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.stat-card,
+.history-panel {
+  padding: 18px;
+  border-radius: 22px;
+  background: rgba(219, 246, 255, 0.11);
+  border: 1px solid rgba(146, 225, 255, 0.18);
+}
+
+.stat-label {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #8fd8ee;
+}
+
+.stat-value {
+  margin: 10px 0 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #f2fdff;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.history-header h2,
+.history-header p,
+.history-empty {
+  margin: 0;
+}
+
+.history-header h2 {
+  font-size: 1.1rem;
+}
+
+.history-header p,
+.history-empty {
+  color: #b7e2ef;
+}
+
+.history-header h2 {
+  color: #f2fdff;
+}
+
+.history-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.history-pill {
+  min-width: 54px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  text-align: center;
+  background: linear-gradient(135deg, rgba(231, 250, 255, 0.22) 0%, rgba(125, 222, 255, 0.18) 100%);
+  border: 1px solid rgba(156, 230, 255, 0.24);
+  font-weight: 800;
+  color: #f2fdff;
+}
+
+.bubble {
+  position: absolute;
+  bottom: -40px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.85), rgba(173, 235, 255, 0.22));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24);
+  animation: bubble-rise linear infinite;
+}
+
+.bubble-1 {
+  left: 8%;
+  width: 18px;
+  height: 18px;
+  animation-duration: 14s;
+}
+
+.bubble-2 {
+  left: 24%;
+  width: 12px;
+  height: 12px;
+  animation-duration: 11s;
+  animation-delay: 2s;
+}
+
+.bubble-3 {
+  right: 18%;
+  width: 20px;
+  height: 20px;
+  animation-duration: 16s;
+  animation-delay: 5s;
+}
+
+.bubble-4 {
+  right: 34%;
+  width: 10px;
+  height: 10px;
+  animation-duration: 10s;
+  animation-delay: 1.5s;
+}
+
+.bubble-5 {
+  left: 38%;
+  width: 16px;
+  height: 16px;
+  animation-duration: 12s;
+  animation-delay: 4s;
+}
+
+.bubble-6 {
+  left: 54%;
+  width: 11px;
+  height: 11px;
+  animation-duration: 9s;
+  animation-delay: 0.8s;
+}
+
+.bubble-7 {
+  right: 8%;
+  width: 15px;
+  height: 15px;
+  animation-duration: 13s;
+  animation-delay: 3.2s;
+}
+
+.bubble-8 {
+  right: 44%;
+  width: 9px;
+  height: 9px;
+  animation-duration: 8s;
+  animation-delay: 2.4s;
+}
+
+.bubble-9 {
+  left: 68%;
+  width: 18px;
+  height: 18px;
+  animation-duration: 15s;
+  animation-delay: 5.5s;
+}
+
+.bubble-10 {
+  left: 14%;
+  width: 13px;
+  height: 13px;
+  animation-duration: 10.5s;
+  animation-delay: 6s;
+}
+
+.fish {
+  position: absolute;
+  width: 110px;
+  height: 56px;
+  z-index: 1;
+  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.18));
+}
+
+.fish-body {
+  position: absolute;
+  inset: 10px 20px 10px 0;
+  border-radius: 55% 45% 45% 55%;
+}
+
+.fish-tail {
+  position: absolute;
+  top: 15px;
+  right: 0;
+  width: 28px;
+  height: 28px;
+  clip-path: polygon(100% 50%, 0 0, 0 100%);
+}
+
+.fish-eye {
+  position: absolute;
+  top: 24px;
+  left: 18px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #05263d;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.55);
+}
+
+.fish-orange .fish-body {
+  background: linear-gradient(135deg, #ffd166 0%, #ff8c42 72%);
+}
+
+.fish-orange .fish-tail {
+  background: linear-gradient(135deg, #ff9f1c 0%, #ff6b35 100%);
+}
+
+.fish-blue .fish-body {
+  background: linear-gradient(135deg, #90e0ef 0%, #0077b6 72%);
+}
+
+.fish-blue .fish-tail {
+  background: linear-gradient(135deg, #48cae4 0%, #023e8a 100%);
+}
+
+.fish-yellow .fish-body {
+  background: linear-gradient(135deg, #fff3b0 0%, #ffd60a 70%);
+}
+
+.fish-yellow .fish-tail {
+  background: linear-gradient(135deg, #ffb703 0%, #fb8500 100%);
+}
+
+.fish-right {
+  left: -140px;
+  animation: swim-right 18s linear infinite;
+}
+
+.fish-right .fish-body {
+  inset: 10px 0 10px 20px;
+  border-radius: 45% 55% 55% 45%;
+}
+
+.fish-right .fish-tail {
+  left: 0;
+  right: auto;
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+}
+
+.fish-right .fish-eye {
+  left: auto;
+  right: 18px;
+}
+
+.fish-top {
+  top: 16%;
+  animation-delay: 0s;
+}
+
+.fish-middle {
+  top: 46%;
+  animation-delay: 3s;
+}
+
+.fish-bottom {
+  top: 72%;
+  animation-delay: 7s;
+}
+
+.creature {
+  position: absolute;
+  z-index: 1;
+  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.18));
+}
+
+.shark {
+  left: -240px;
+  width: 210px;
+  height: 86px;
+  animation: swim-right 30s linear infinite;
+}
+
+.shark-body {
+  position: absolute;
+  inset: 18px 24px 18px 28px;
+  border-radius: 46% 54% 52% 48%;
+  background: linear-gradient(180deg, #a7c7d9 0%, #7fa3bc 45%, #5a7e99 100%);
+}
+
+.shark-fin {
+  position: absolute;
+  top: 2px;
+  left: 92px;
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(180deg, #7d9bb0 0%, #54718a 100%);
+  clip-path: polygon(50% 0, 0 100%, 100% 100%);
+}
+
+.shark-tail {
+  position: absolute;
+  top: 23px;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #7894ab 0%, #4e697f 100%);
+  clip-path: polygon(0 50%, 100% 0, 100% 35%, 62% 50%, 100% 65%, 100% 100%);
+}
+
+.shark-eye {
+  position: absolute;
+  top: 36px;
+  right: 30px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #06263d;
+}
+
+.shark-upper {
+  top: 10%;
+  animation-delay: 2s;
+}
+
+.shark-lower {
+  top: 62%;
+  width: 180px;
+  height: 72px;
+  opacity: 0.86;
+  animation-duration: 34s;
+  animation-delay: 10s;
+}
+
+.turtle {
+  left: -180px;
+  top: 34%;
+  width: 148px;
+  height: 92px;
+  animation: swim-right 38s linear infinite;
+  animation-delay: 6s;
+}
+
+.turtle-shell {
+  position: absolute;
+  left: 28px;
+  top: 18px;
+  width: 82px;
+  height: 56px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.18), transparent 18%),
+    linear-gradient(135deg, #4d8f59 0%, #2f6d4c 100%);
+  box-shadow: inset 0 0 0 4px rgba(174, 226, 164, 0.16);
+}
+
+.turtle-head {
+  position: absolute;
+  right: 16px;
+  top: 32px;
+  width: 26px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #86c88f 0%, #5ca96a 100%);
+}
+
+.turtle-fin {
+  position: absolute;
+  width: 34px;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #89cf96 0%, #5aa26b 100%);
+}
+
+.turtle-fin-front {
+  top: 16px;
+  left: 64px;
+  transform: rotate(-18deg);
+}
+
+.turtle-fin-back {
+  bottom: 12px;
+  left: 44px;
+  transform: rotate(20deg);
+}
+
+.whale {
+  left: -340px;
+  top: 76%;
+  width: 300px;
+  height: 112px;
+  opacity: 0.72;
+  animation: swim-right 48s linear infinite;
+  animation-delay: 12s;
+}
+
+.whale-body {
+  position: absolute;
+  inset: 18px 26px 18px 40px;
+  border-radius: 52% 48% 46% 54%;
+  background: linear-gradient(180deg, #3a86c6 0%, #24639a 60%, #1a456e 100%);
+}
+
+.whale-tail {
+  position: absolute;
+  left: 0;
+  top: 34px;
+  width: 54px;
+  height: 44px;
+  background: linear-gradient(135deg, #3e7cb8 0%, #1f507d 100%);
+  clip-path: polygon(0 50%, 48% 0, 56% 38%, 100% 0, 100% 100%, 56% 62%, 48% 100%);
+}
+
+.whale-fin {
+  position: absolute;
+  left: 118px;
+  bottom: 12px;
+  width: 46px;
+  height: 24px;
+  background: linear-gradient(135deg, #2f72ad 0%, #1f4f7c 100%);
+  clip-path: polygon(0 0, 100% 50%, 24% 100%);
+}
+
+.whale-eye {
+  position: absolute;
+  top: 48px;
+  right: 48px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #07223a;
+}
+
+.whale-spout {
+  position: absolute;
+  top: -6px;
+  right: 70px;
+  width: 18px;
+  height: 30px;
+  border-radius: 50% 50% 0 0;
+  border-left: 3px solid rgba(183, 239, 255, 0.72);
+  border-right: 3px solid rgba(183, 239, 255, 0.72);
+  border-top: 3px solid rgba(183, 239, 255, 0.72);
+  opacity: 0.85;
+}
+
+.crab {
+  left: 14%;
+  bottom: 98px;
+  width: 110px;
+  height: 70px;
+  animation: crab-scuttle 7s ease-in-out infinite;
+}
+
+.crab-body {
+  position: absolute;
+  left: 24px;
+  top: 24px;
+  width: 60px;
+  height: 34px;
+  border-radius: 48% 48% 42% 42%;
+  background: linear-gradient(180deg, #ff7a59 0%, #dc2f02 100%);
+  box-shadow: inset 0 -4px 0 rgba(120, 10, 5, 0.18);
+}
+
+.crab-claw {
+  position: absolute;
+  top: 18px;
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(180deg, #ff8e72 0%, #d62828 100%);
+}
+
+.crab-claw-left {
+  left: 4px;
+  border-radius: 70% 20% 55% 35%;
+  clip-path: polygon(0 50%, 45% 0, 100% 18%, 68% 46%, 100% 78%, 40% 100%);
+}
+
+.crab-claw-right {
+  right: 4px;
+  border-radius: 20% 70% 35% 55%;
+  clip-path: polygon(55% 0, 100% 50%, 60% 100%, 0 78%, 32% 46%, 0 18%);
+}
+
+.crab-eye {
+  position: absolute;
+  top: 10px;
+  width: 10px;
+  height: 24px;
+}
+
+.crab-eye::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0;
+  width: 2px;
+  height: 16px;
+  background: #8d1709;
+}
+
+.crab-eye::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff2ef;
+  box-shadow: inset 0 0 0 3px #1c1c1c;
+}
+
+.crab-eye-left {
+  left: 34px;
+}
+
+.crab-eye-right {
+  right: 34px;
+}
+
+.crab-leg {
+  position: absolute;
+  top: 44px;
+  width: 22px;
+  height: 22px;
+  border-bottom: 4px solid #b91c1c;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+}
+
+.crab-leg-1 {
+  left: 18px;
+  transform: rotate(18deg);
+}
+
+.crab-leg-2 {
+  left: 34px;
+  transform: rotate(6deg);
+}
+
+.crab-leg-3 {
+  right: 34px;
+  transform: rotate(-6deg);
+}
+
+.crab-leg-4 {
+  right: 18px;
+  transform: rotate(-18deg);
+}
+
+.seaweed {
+  position: absolute;
+  bottom: 88px;
+  width: 26px;
+  height: 120px;
+  border-radius: 60% 40% 50% 45%;
+  background: linear-gradient(180deg, rgba(54, 190, 142, 0.95) 0%, rgba(8, 112, 86, 0.95) 100%);
+  transform-origin: bottom center;
+  animation: seaweed-sway 4.6s ease-in-out infinite;
+}
+
+.seaweed::before,
+.seaweed::after {
+  content: "";
+  position: absolute;
+  bottom: 18px;
+  width: 22px;
+  height: 76px;
+  border-radius: 60% 40% 50% 45%;
+  background: inherit;
+}
+
+.seaweed::before {
+  left: -12px;
+  transform: rotate(-12deg);
+}
+
+.seaweed::after {
+  right: -10px;
+  transform: rotate(14deg);
+}
+
+.seaweed-left {
+  left: 8%;
+}
+
+.seaweed-center {
+  left: 46%;
+  height: 138px;
+  animation-duration: 5.4s;
+}
+
+.seaweed-right {
+  right: 10%;
+  height: 130px;
+  animation-duration: 4s;
+}
+
+@keyframes swim-right {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(calc(100vw + 260px));
+  }
+}
+
+@keyframes bubble-rise {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: translateY(-110vh) scale(1.2);
+    opacity: 0;
+  }
+}
+
+@keyframes button-bubble-rise {
+  0% {
+    transform: translateY(0) scale(0.5);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.95;
+  }
+
+  100% {
+    transform: translateY(-100vh) scale(1.4);
+    opacity: 0;
+  }
+}
+
+@keyframes wave-ripple-spread {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) translateY(0);
+  }
+
+  20% {
+    opacity: 0.9;
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.15) translateY(-20px);
+  }
+}
+
+@keyframes crab-scuttle {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(18px);
+  }
+}
+
+@keyframes seaweed-sway {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes sun-ray-flow {
+  0%,
+  100% {
+    opacity: 0.34;
+    filter: blur(6px);
+  }
+
+  50% {
+    opacity: 0.56;
+    filter: blur(10px);
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 16px;
+  }
+
+  .card {
+    padding: 22px;
+  }
+
+  .range-grid,
+  .stats-grid,
+  .button-row {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .history-header {
+    display: grid;
+    gap: 6px;
+  }
+
+  .hero-top {
+    display: grid;
+  }
+
+  .fish {
+    width: 88px;
+    height: 46px;
+  }
+
+  .shark {
+    width: 150px;
+    height: 62px;
+  }
+
+  .turtle {
+    width: 112px;
+    height: 72px;
+  }
+
+  .whale {
+    width: 220px;
+    height: 84px;
+  }
+
+  .crab {
+    left: 8%;
+    width: 92px;
+    height: 60px;
+  }
+
+  .seaweed {
+    bottom: 94px;
+  }
+}
