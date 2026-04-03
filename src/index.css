@@ -118,10 +118,10 @@ button {
   padding: 32px;
   border-radius: 30px;
   background:
-    linear-gradient(180deg, rgba(9, 58, 92, 0.8) 0%, rgba(8, 74, 102, 0.76) 100%);
+    linear-gradient(180deg, rgba(9, 58, 92, 0.56) 0%, rgba(8, 74, 102, 0.52) 100%);
   border: 1px solid rgba(150, 225, 255, 0.22);
-  box-shadow: 0 24px 70px rgba(2, 12, 28, 0.42);
-  backdrop-filter: blur(18px);
+  box-shadow: 0 24px 70px rgba(2, 12, 28, 0.3);
+  backdrop-filter: blur(8px);
 }
 
 .hero {
@@ -596,8 +596,9 @@ h1 {
   position: absolute;
   width: 110px;
   height: 56px;
-  z-index: 1;
-  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.18));
+  z-index: 2;
+  opacity: 0.92;
+  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.12));
 }
 
 .fish-body {
